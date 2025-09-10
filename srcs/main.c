@@ -38,11 +38,24 @@ int	key_input(int keycode, t_mlx *mlx)
 		move_down(mlx->map_info);
 	else if (keycode == 100)
 		move_right(mlx->map_info);
-	if (mlx->map_info->ecount == 1)
-		map_gen(mlx, mlx->map_info, mlx->img);
-	else
+	if (!mlx->map_info->ecount)
 		close_win(mlx);
 	return (0);
+}
+
+t_data	*load_tex(void *mlx)
+{
+	t_data	*img;
+	img->img = mlx_xpm_file_to_image(mlx, "assets/player.xpm",
+										 &img->img_width, &img->img_height);
+	if (img->img == NULL)
+		return (NULL);
+	img->addr = mlx_get_data_addr(img->img, &img->bits_per_pixel, &img->line_length,
+								  &img->endian);
+	if (img->addr == NULL)
+		return (NULL);
+
+	return (img);
 }
 
 int	main(int argc, char **argv)
@@ -65,9 +78,10 @@ int	main(int argc, char **argv)
 			map_info.mapw * 32, map_info.maph * 32, "So loooooong");
 	mlx.map_info = &map_info;
 	mlx.img = &img;
-	map_gen(&mlx, &map_info, &img);
+	mlx.player = load_tex(mlx.mlx);
 	mlx_hook(mlx.win, 17, 1L << 0, close_win, &mlx);
 	mlx_hook(mlx.win, 2, 1L << 0, key_input, &mlx);
+	mlx_loop_hook(mlx.mlx, map_gen, &mlx);
 	mlx_loop(mlx.mlx);
 	mlx_destroyer(&mlx);
 	return (0);

@@ -38,10 +38,10 @@ typedef struct s_map
 typedef struct s_data
 {
 	void	*img;
-	/*char	*addr;
+	char	*addr;
 	int		bits_per_pixel;
 	int		line_length;
-	int		endian;*/
+	int		endian;
 	int		img_width;
 	int		img_height;
 }	t_data;
@@ -52,6 +52,7 @@ typedef struct s_mlx
 	void	*win;
 	t_map	*map_info;
 	t_data	*img;
+	t_data	*player;
 }	t_mlx;
 
 char	*ft_strjoin(char *s1, char *s2);
@@ -70,7 +71,7 @@ int		close_win(t_mlx *mlx);
 int		key_input(int keycode, t_mlx *mlx);
 void	mlx_destroyer(t_mlx *mlx);
 
-void	map_gen(t_mlx *mlx, t_map *map_info, t_data *img);
+int	map_gen(t_mlx *mlx);
 void	move_up(t_map *map_info);
 void	move_left(t_map *map_info);
 void	move_down(t_map *map_info);
